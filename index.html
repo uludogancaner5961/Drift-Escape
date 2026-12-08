@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Drift Escape</title>
+<link rel="stylesheet" href="/styles/main.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="speedfx"></div><div id="sirenfx"></div><div id="hitfx"></div>
+
+<div id="hud" class="hidden">
+  <div class="hl"><div class="spd"><b id="spd">0</b><span>km/h</span></div>
+    <div class="bar nit"><i id="nitroBar"></i></div><div class="bar hp"><i id="hpBar"></i></div></div>
+  <div class="hc"><div id="pips"><i></i><i></i><i></i><i></i><i></i></div><div id="lvl">TAKİP 1</div><div id="left">3:00</div></div>
+  <div class="hr"><button id="btnPause" data-act="pause">II</button>
+    <div class="row"><span>SKOR</span><b id="score">0</b></div>
+    <div class="row"><span>PARA</span><b id="cash">$0</b></div>
+    <div class="row"><span>MESAFE</span><b id="dist">0 m</b></div></div>
+  <div id="driftPop" class="hidden"></div><div id="toasts"></div>
+</div>
+
+<div id="menu" class="screen">
+  <div class="slab">
+    <h1><span>DRIFT</span><em>ESCAPE</em></h1>
+    <div id="mainPanel">
+      <button class="btn go" data-act="play">OYNA</button>
+      <button class="btn" data-act="settings">AYARLAR</button>
+      <button class="btn off" disabled>GARAJ <small>Aşama 2</small></button>
+      <button class="btn off" disabled>HARİTALAR <small>Aşama 3</small></button>
+      <button class="btn off" disabled>GÖREVLER <small>Aşama 3</small></button>
+      <button class="btn off" disabled>GÜNLÜK ÖDÜL <small>Aşama 4</small></button>
+      <button class="btn off" disabled>SIRALAMA <small>Aşama 4</small></button>
+      <div class="cards"><div><span>PARA</span><b id="mMoney">$0</b></div><div><span>REKOR</span><b id="mBest">0</b></div><div><span>EN UZUN KAÇIŞ</span><b id="mTime">0:00</b></div></div>
+    </div>
+    <div id="settingsPanel" class="hidden">
+      <button class="btn" data-act="quality">KALİTE: <span class="qLabel"></span></button>
+      <button class="btn" data-act="sound">SES: <span class="sLabel"></span></button>
+      <button class="btn go" data-act="back">GERİ</button>
+    </div>
+    <p class="keys">A/D yönlendir · W gaz · S fren · SPACE drift · SHIFT nitro · ESC duraklat</p>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden"><div class="slab small"><h2>DURAKLATILDI</h2>
+  <button class="btn go" data-act="resume">DEVAM</button>
+  <button class="btn" data-act="restart">YENİDEN BAŞLA</button>
+  <button class="btn" data-act="quality">KALİTE: <span class="qLabel"></span></button>
+  <button class="btn" data-act="sound">SES: <span class="sLabel"></span></button>
+  <button class="btn" data-act="menu">ANA MENÜ</button></div></div>
+
+<div id="result" class="screen hidden"><div class="slab small"><h2 id="rTitle">KAÇTIN</h2><p id="rSub"></p>
+  <ul><li><span>Süre</span><b id="rTime"></b></li><li><span>Mesafe</span><b id="rDist"></b></li><li><span>Drift puanı</span><b id="rDrift"></b></li><li><span>Yakın geçiş</span><b id="rNear"></b></li><li><span>Skor</span><b id="rScore"></b></li><li class="earn"><span>Kazanılan para</span><b id="rEarn"></b></li></ul>
+  <button class="btn go" data-act="retry">TEKRAR DENE</button><button class="btn" data-act="menu">ANA MENÜ</button></div></div>
+
+<div id="touch" class="hidden">
+  <div class="tl"><button data-k="left">◀</button><button data-k="right">▶</button></div>
+  <div class="tr"><button data-k="nitro">NİTRO</button><button data-k="drift">DRIFT</button><button data-k="brake">FREN</button><button data-k="gas">GAZ</button></div>
+</div>
+<div id="err" class="hidden"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
